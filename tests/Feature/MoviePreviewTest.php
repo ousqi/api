@@ -527,7 +527,10 @@ class MoviePreviewTest extends TestCase
                 'raw' => [
                     'category' => '419',
                     'size' => '48820387840',
-                    'status' => ['discount' => 'FREE'],
+                    'status' => [
+                        'discount' => 'PERCENT_50',
+                        'promotionRule' => ['discount' => 'FREE'],
+                    ],
                 ],
             ]]);
         $cache->expects($this->once())

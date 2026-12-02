@@ -197,11 +197,25 @@ class MovieController extends Controller
                 ? (string) $rawCategory
                 : null;
             $status = is_array($raw['status'] ?? null) ? $raw['status'] : [];
-            $movie['isFree'] = strtoupper((string) ($status['discount'] ?? '')) === 'FREE';
+            $movie['isFree'] = $this->isFree($status);
             $movie['sizeLabel'] = $this->formatBytes($raw['size'] ?? null);
 
             return $movie;
         }, $movies);
+    }
+
+    /**
+     * @param  array<string, mixed>  $status
+     */
+    private function isFree(array $status): bool
+    {
+        if (strtoupper((string) ($status['discount'] ?? '')) === 'FREE') {
+            return true;
+        }
+
+        $promotionRule = is_array($status['promotionRule'] ?? null) ? $status['promotionRule'] : [];
+
+        return strtoupper((string) ($promotionRule['discount'] ?? '')) === 'FREE';
     }
 
     private function formatBytes(mixed $value): ?string
